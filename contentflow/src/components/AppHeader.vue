@@ -1,8 +1,14 @@
 
+<script setup>
+const appName = 'ContentFlow'
+const appDescription = 'Content Management Dashboard'
+const appTooltip = 'ContentFlow Dashboard'
+</script>
+
 <template>
   <header class="app-header">
-    <h1>ContentFlow</h1>
-    <p>Content Management Dashboard</p>
+    <h1 :title="appTooltip">{{ appName }}</h1>
+    <p>{{ appDescription }}</p>
   </header>
 </template>
 
