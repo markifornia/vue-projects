@@ -49,7 +49,7 @@ function resetArticles() {
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   padding: 24px;
-  margin: 24px;
+  margin: 24px 0 0;
 }
 
 h2 {

@@ -1,9 +1,14 @@
 <script setup>
-import AppHeader from './components/AppHeader.vue'
+import DashboardLayout from './layouts/DashboardLayout.vue'
 import ArticleCounter from './components/ArticleCounter.vue'
 </script>
 
 <template>
-  <AppHeader />
-  <ArticleCounter />
+  <DashboardLayout>
+    <h1>Dashboard</h1>
+
+    <p>Overview of your content workspace.</p>
+
+    <ArticleCounter />
+  </DashboardLayout>
 </template>
