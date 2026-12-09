@@ -1,26 +1,35 @@
 <script setup>
+import { ref } from 'vue'
 import AppHeader from '../components/AppHeader.vue'
+import AppSidebar from '../components/AppSidebar.vue'
+
+const activePage = ref('Dashboard')
+
+function handleNavigation(page) {
+  activePage.value = page
+}
 </script>
 
 <template>
   <div class="dashboard-layout">
+
     <AppHeader />
 
     <div class="dashboard-body">
 
-      <aside class="dashboard-sidebar">
-        <h2>Workspace</h2>
-        <p>Navigation coming soon.</p>
-      </aside>
+      <AppSidebar
+        :active-page="activePage"
+        @navigate="handleNavigation"
+      />
 
       <main class="dashboard-main">
         <slot />
       </main>
 
     </div>
+
   </div>
 </template>
-
 
 <style scoped>
 .dashboard-layout {
@@ -34,24 +43,6 @@ import AppHeader from '../components/AppHeader.vue'
   flex: 1;
 }
 
-.dashboard-sidebar {
-  width: 240px;
-  flex-shrink: 0;
-  background-color: #1e293b;
-  color: #ffffff;
-  padding: 24px;
-}
-
-.dashboard-sidebar h2 {
-  margin: 0 0 16px;
-  font-size: 18px;
-}
-
-.dashboard-sidebar p {
-  color: #94a3b8;
-  font-size: 14px;
-}
-
 .dashboard-main {
   flex: 1;
   min-width: 0;
@@ -62,10 +53,6 @@ import AppHeader from '../components/AppHeader.vue'
 @media (max-width: 768px) {
   .dashboard-body {
     flex-direction: column;
-  }
-
-  .dashboard-sidebar {
-    width: 100%;
   }
 }
 </style>
