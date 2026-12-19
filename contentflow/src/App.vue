@@ -3,6 +3,33 @@
 import DashboardLayout from './layouts/DashboardLayout.vue'
 import ArticleCounter from './components/ArticleCounter.vue'
 import StatCard from './components/StatCard.vue'
+
+const stats = [
+  {
+    id: 1,
+    title: 'Total Articles',
+    value: 24,
+    variant: 'default'
+  },
+  {
+    id: 2,
+    title: 'Published',
+    value: 16,
+    variant: 'success'
+  },
+  {
+    id: 3,
+    title: 'Drafts',
+    value: 5,
+    variant: 'warning'
+  },
+  {
+    id: 4,
+    title: 'In Review',
+    value: 3,
+    variant: 'info'
+  }
+]
 </script>
 
 <template>
@@ -15,26 +42,11 @@ import StatCard from './components/StatCard.vue'
     <section class="stats-grid" aria-label="Content statistics">
 
       <StatCard
-        title="Total Articles"
-        :value="24"
-      />
-
-      <StatCard
-        title="Published"
-        :value="16"
-        variant="success"
-      />
-
-      <StatCard
-        title="Drafts"
-        :value="5"
-        variant="warning"
-      />
-
-      <StatCard
-        title="In Review"
-        :value="3"
-        variant="info"
+        v-for="stat in stats"
+        :key="stat.id"
+        :title="stat.title"
+        :value="stat.value"
+        :variant="stat.variant"
       />
 
     </section>

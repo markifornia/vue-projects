@@ -8,57 +8,35 @@ defineProps({
 })
 
 const emit = defineEmits(['navigate'])
+
+const navigationItems = [
+  'Dashboard',
+  'Content',
+  'Categories',
+  'Media',
+  'Settings',
+  'Users'
+]
 </script>
 
 <template>
   <aside class="app-sidebar">
+
     <h2>Workspace</h2>
 
     <nav aria-label="Workspace navigation">
 
       <button
-        :class="{ active: activePage === 'Dashboard' }"
-        @click="emit('navigate', 'Dashboard')"
+        v-for="item in navigationItems"
+        :key="item"
+        :class="{ active: activePage === item }"
+        @click="emit('navigate', item)"
       >
-        Dashboard
-      </button>
-
-      <button
-        :class="{ active: activePage === 'Content' }"
-        @click="emit('navigate', 'Content')"
-      >
-        Content
-      </button>
-
-      <button
-        :class="{ active: activePage === 'Categories' }"
-        @click="emit('navigate', 'Categories')"
-      >
-        Categories
-      </button>
-
-      <button
-        :class="{ active: activePage === 'Media' }"
-        @click="emit('navigate', 'Media')"
-      >
-        Media
-      </button>
-
-      <button
-        :class="{ active: activePage === 'Settings' }"
-        @click="emit('navigate', 'Settings')"
-      >
-        Settings
-      </button>
-
-      <button
-        :class="{ active: activePage === 'Users' }"
-        @click="emit('navigate', 'Users')"
-      >
-        Users
+        {{ item }}
       </button>
 
     </nav>
+
   </aside>
 </template>
 
@@ -97,8 +75,7 @@ button {
   font-size: 14px;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s,
-              color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 button:hover {
